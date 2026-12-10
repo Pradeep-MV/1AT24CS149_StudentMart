@@ -100,6 +100,10 @@ const orderSchema = new mongoose.Schema(
             type: String,
             enum: ["Placed", "Processing", "Delivered", "Cancelled"],
             default: "Placed"
+        },
+        stockDeducted: {
+            type: Boolean,
+            default: false
         }
     },
     {

@@ -36,6 +36,12 @@ router.get("/", getUserId, async (req, res) => {
             });
         }
 
+        const validItems = cart.items.filter((item) => item.product !== null);
+        if (validItems.length !== cart.items.length) {
+            cart.items = validItems;
+            await cart.save();
+        }
+
         res.status(200).json(cart);
     } catch (error) {
         res.status(500).json({

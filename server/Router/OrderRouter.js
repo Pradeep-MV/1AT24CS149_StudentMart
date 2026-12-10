@@ -5,6 +5,7 @@ const router = express.Router();
 
 const Order = require("../Models/Orders");
 const Cart = require("../Models/Cart");
+const Product = require("../Models/Product");
 const User = require("../Models/User");
 
 // Middleware: Get user info from request header
@@ -42,10 +43,97 @@ const generateOrderId = () => {
     return `SM-${timestamp}${random}`;
 };
 
+// Aggregate quantities per product ID
+const aggregateItemQuantities = (items = []) => {
+    const grouped = new Map();
+    for (const item of items) {
+        const rawId = item.product?._id || item.product || item._id;
+        const productId = rawId ? String(rawId) : "";
+        const qty = Number(item.quantity || 0);
+        if (!productId || !Number.isInteger(qty) || qty < 1) {
+            return { error: "Invalid product or quantity in order items." };
+        }
+        const prev = grouped.get(productId) || {
+            productId,
+            qty: 0,
+            name: item.product?.name || item.name || "Product Item"
+        };
+        prev.qty += qty;
+        grouped.set(productId, prev);
+    }
+    return { entries: Array.from(grouped.values()) };
+};
+
+// Atomically deduct or restore product stock for an order's items
+const adjustStockForItems = async (items, mode) => {
+    const { error, entries } = aggregateItemQuantities(items);
+    if (error) {
+        return { ok: false, status: 400, message: error };
+    }
+
+    if (mode === "restore") {
+        for (const entry of entries) {
+            if (mongoose.Types.ObjectId.isValid(entry.productId)) {
+                await Product.findByIdAndUpdate(entry.productId, {
+                    $inc: { stock: entry.qty }
+                });
+            }
+        }
+        return { ok: true };
+    }
+
+    const deducted = [];
+    for (const entry of entries) {
+        if (!mongoose.Types.ObjectId.isValid(entry.productId)) {
+            await rollbackDeductions(deducted);
+            return {
+                ok: false,
+                status: 400,
+                message: `Invalid product reference for ${entry.name}.`
+            };
+        }
+
+        const updated = await Product.findOneAndUpdate(
+            { _id: entry.productId, stock: { $gte: entry.qty } },
+            { $inc: { stock: -entry.qty } },
+            { new: true }
+        );
+
+        if (!updated) {
+            await rollbackDeductions(deducted);
+            const existing = await Product.findById(entry.productId).select("name stock");
+            if (!existing) {
+                return {
+                    ok: false,
+                    status: 404,
+                    message: `Product "${entry.name}" is no longer available.`
+                };
+            }
+            return {
+                ok: false,
+                status: 400,
+                message: `Insufficient stock for "${existing.name}". Only ${existing.stock} left.`
+            };
+        }
+
+        deducted.push(entry);
+    }
+
+    return { ok: true };
+};
+
+const rollbackDeductions = async (deducted) => {
+    for (const entry of deducted) {
+        await Product.findByIdAndUpdate(entry.productId, {
+            $inc: { stock: entry.qty }
+        });
+    }
+};
+
 // POST: Place a new order
 router.post("/", authUser, async (req, res) => {
     try {
-        const { items, shippingAddress, paymentMethod, totalAmount } = req.body;
+        const { items, shippingAddress, paymentMethod } = req.body;
 
         if (!items || !Array.isArray(items) || items.length === 0) {
             return res.status(400).json({
@@ -76,18 +164,46 @@ router.post("/", authUser, async (req, res) => {
             });
         }
 
-        // Clean & sanitize items
-        const sanitizedItems = items.map((item) => ({
-            product: item.product?._id || item.product || item._id,
-            name: item.product?.name || item.name || "Product Item",
-            price: Number(item.product?.price || item.price || 0),
-            quantity: Number(item.quantity || 1),
-            image: item.product?.image || item.image || ""
-        }));
+        // Verify products from DB and build authoritative order items
+        const sanitizedItems = [];
+        for (const item of items) {
+            const productId = item.product?._id || item.product || item._id;
+            const qty = Number(item.quantity || 0);
 
-        const calculatedTotal = totalAmount !== undefined
-            ? Number(totalAmount)
-            : sanitizedItems.reduce((acc, it) => acc + it.price * it.quantity, 0);
+            if (!mongoose.Types.ObjectId.isValid(productId) || !Number.isInteger(qty) || qty < 1) {
+                return res.status(400).json({
+                    message: "Invalid product or quantity in cart."
+                });
+            }
+
+            const dbProduct = await Product.findById(productId);
+            if (!dbProduct) {
+                return res.status(404).json({
+                    message: `Product "${item.product?.name || item.name || "Item"}" was not found.`
+                });
+            }
+
+            sanitizedItems.push({
+                product: dbProduct._id,
+                name: dbProduct.name,
+                price: Number(dbProduct.price),
+                quantity: qty,
+                image: dbProduct.image || ""
+            });
+        }
+
+        // Atomically check and deduct stock for all items
+        const stockResult = await adjustStockForItems(sanitizedItems, "deduct");
+        if (!stockResult.ok) {
+            return res.status(stockResult.status).json({
+                message: stockResult.message
+            });
+        }
+
+        const calculatedTotal = sanitizedItems.reduce(
+            (acc, it) => acc + it.price * it.quantity,
+            0
+        );
 
         const orderId = generateOrderId();
 
@@ -108,10 +224,16 @@ router.post("/", authUser, async (req, res) => {
             },
             paymentMethod: selectedMethod,
             paymentStatus: selectedMethod === "COD" ? "Pending" : "Completed",
-            orderStatus: "Placed"
+            orderStatus: "Placed",
+            stockDeducted: true
         });
 
-        await newOrder.save();
+        try {
+            await newOrder.save();
+        } catch (saveError) {
+            await adjustStockForItems(sanitizedItems, "restore");
+            throw saveError;
+        }
 
         // Automatically empty the user's cart in DB
         await Cart.findOneAndUpdate(
@@ -211,6 +333,8 @@ router.put("/:id/status", authUser, async (req, res) => {
             });
         }
 
+        const previousStatus = order.orderStatus;
+
         // Student can only cancel if it's currently "Placed"
         if (!isAdmin && isOwner) {
             if (orderStatus !== "Cancelled") {
@@ -218,10 +342,15 @@ router.put("/:id/status", authUser, async (req, res) => {
                     message: "Students can only cancel placed orders."
                 });
             }
-            if (order.orderStatus !== "Placed") {
+            if (previousStatus !== "Placed") {
                 return res.status(400).json({
-                    message: `Cannot cancel order that is already ${order.orderStatus}.`
+                    message: `Cannot cancel order that is already ${previousStatus}.`
                 });
+            }
+
+            if (order.stockDeducted) {
+                await adjustStockForItems(order.items, "restore");
+                order.stockDeducted = false;
             }
             order.orderStatus = "Cancelled";
         }
@@ -235,7 +364,38 @@ router.put("/:id/status", authUser, async (req, res) => {
                         message: "Invalid status value."
                     });
                 }
+
+                // Restore stock when cancelling an order whose stock was deducted
+                if (orderStatus === "Cancelled" && previousStatus !== "Cancelled") {
+                    if (order.stockDeducted) {
+                        await adjustStockForItems(order.items, "restore");
+                        order.stockDeducted = false;
+                    }
+                }
+
+                // Deduct stock when reactivating a cancelled order, or fulfilling a legacy order
+                const reactivating = previousStatus === "Cancelled" && orderStatus !== "Cancelled";
+                const fulfillingLegacy =
+                    !order.stockDeducted &&
+                    previousStatus !== "Cancelled" &&
+                    (orderStatus === "Processing" || orderStatus === "Delivered");
+
+                if (reactivating || fulfillingLegacy) {
+                    const stockResult = await adjustStockForItems(order.items, "deduct");
+                    if (!stockResult.ok) {
+                        return res.status(stockResult.status).json({
+                            message: stockResult.message
+                        });
+                    }
+                    order.stockDeducted = true;
+                }
+
                 order.orderStatus = orderStatus;
+
+                // Mark COD payment as completed once delivered unless overridden
+                if (orderStatus === "Delivered" && !paymentStatus && order.paymentStatus === "Pending") {
+                    order.paymentStatus = "Completed";
+                }
             }
             if (paymentStatus) {
                 order.paymentStatus = paymentStatus;
@@ -243,6 +403,7 @@ router.put("/:id/status", authUser, async (req, res) => {
         }
 
         await order.save();
+        await order.populate("user", "name email usn phone");
 
         res.status(200).json({
             success: true,

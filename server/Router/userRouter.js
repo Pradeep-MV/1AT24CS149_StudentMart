@@ -1,4 +1,5 @@
 const express = require("express");
+const mongoose = require("mongoose");
 const User = require("../Models/User");
 const Cart = require("../Models/Cart");
 
@@ -53,6 +54,82 @@ router.put("/:id/role", async (req, res) => {
         console.error("Update role error:", error);
         res.status(500).json({
             message: "Unable to update user role",
+            error: error.message
+        });
+    }
+});
+
+// UPDATE user profile details
+router.put("/:id/profile", async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return res.status(400).json({
+                message: "Invalid user ID"
+            });
+        }
+
+        const { name, email, phone, college, course, semester } = req.body;
+        const normalizedName = typeof name === "string" ? name.trim() : "";
+        const normalizedEmail = typeof email === "string" ? email.trim().toLowerCase() : "";
+
+        if (!normalizedName || !normalizedEmail) {
+            return res.status(400).json({
+                message: "Name and email are required"
+            });
+        }
+
+        const existingWithEmail = await User.findOne({
+            email: normalizedEmail,
+            _id: { $ne: id }
+        });
+
+        if (existingWithEmail) {
+            return res.status(409).json({
+                message: "This email is already used by another account"
+            });
+        }
+
+        const updatedUser = await User.findByIdAndUpdate(
+            id,
+            {
+                name: normalizedName,
+                email: normalizedEmail,
+                phone: typeof phone === "string" ? phone.trim() : "",
+                college: typeof college === "string" ? college.trim() : "",
+                course: typeof course === "string" ? course.trim() : "",
+                semester: typeof semester === "string" ? semester.trim() : ""
+            },
+            { new: true, runValidators: true }
+        ).select("-password");
+
+        if (!updatedUser) {
+            return res.status(404).json({
+                message: "User not found"
+            });
+        }
+
+        res.status(200).json({
+            message: "Profile updated successfully",
+            user: {
+                id: updatedUser._id,
+                name: updatedUser.name,
+                usn: updatedUser.usn,
+                email: updatedUser.email,
+                role: updatedUser.role,
+                phone: updatedUser.phone,
+                college: updatedUser.college,
+                course: updatedUser.course,
+                semester: updatedUser.semester,
+                year: updatedUser.year,
+                dateOfBirth: updatedUser.dateOfBirth
+            }
+        });
+    } catch (error) {
+        console.error("Update profile error:", error);
+        res.status(500).json({
+            message: "Unable to update profile",
             error: error.message
         });
     }
