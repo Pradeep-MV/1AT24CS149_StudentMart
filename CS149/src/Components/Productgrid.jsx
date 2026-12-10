@@ -6,6 +6,7 @@ const CART_API = "http://localhost:5002/api/cart";
 
 function ProductGrid({ onViewDetails, onAddNewProduct, onEditProduct }) {
     const [products, setProducts] = useState([]);
+    const [allCategories, setAllCategories] = useState([]);
     const [search, setSearch] = useState("");
     const [category, setCategory] = useState("All");
     const [sort, setSort] = useState("");
@@ -40,6 +41,13 @@ function ProductGrid({ onViewDetails, onAddNewProduct, onEditProduct }) {
                 }
 
                 setProducts(data);
+                setAllCategories((prev) => {
+                    const merged = new Set(prev);
+                    data.forEach((item) => {
+                        if (item.category) merged.add(item.category);
+                    });
+                    return Array.from(merged);
+                });
             } catch (error) {
                 if (isMounted) {
                     setMessage(error.message || "Unable to connect to server");
@@ -129,7 +137,10 @@ function ProductGrid({ onViewDetails, onAddNewProduct, onEditProduct }) {
 
     const categories = [
         "All",
-        ...new Set(products.map((product) => product.category).filter(Boolean))
+        ...new Set([
+            ...allCategories,
+            ...products.map((product) => product.category).filter(Boolean)
+        ])
     ];
 
     return (

@@ -14,6 +14,9 @@ function Profile({ goToDashboard, onBack, initialEditing }) {
     const [semester, setSemester] = useState(user?.semester || "");
     const [message, setMessage] = useState("");
 
+    const [saving, setSaving] = useState(false);
+    const [errorMessage, setErrorMessage] = useState("");
+
     const handleBack = () => {
         if (typeof onBack === "function") {
             onBack();
@@ -23,11 +26,13 @@ function Profile({ goToDashboard, onBack, initialEditing }) {
     };
 
     // Save updated profile
-    const handleUpdate = (e) => {
+    const handleUpdate = async (e) => {
         e.preventDefault();
+        setMessage("");
+        setErrorMessage("");
 
-        const updatedUser = {
-            ...user,
+        const userId = user?.id || user?._id;
+        const payload = {
             name: name.trim(),
             email: email.trim().toLowerCase(),
             phone: phone.trim(),
@@ -36,13 +41,33 @@ function Profile({ goToDashboard, onBack, initialEditing }) {
             semester: semester.trim()
         };
 
-        localStorage.setItem(
-            "user",
-            JSON.stringify(updatedUser)
-        );
+        try {
+            setSaving(true);
+            let updatedUser = { ...user, ...payload };
 
-        setMessage("Profile updated successfully!");
-        setIsEditing(false);
+            if (userId) {
+                const response = await fetch(`http://localhost:5002/api/users/${userId}/profile`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Failed to update profile");
+                }
+
+                updatedUser = { ...user, ...data.user };
+            }
+
+            localStorage.setItem("user", JSON.stringify(updatedUser));
+            setMessage("Profile updated successfully!");
+            setIsEditing(false);
+        } catch (err) {
+            setErrorMessage(err.message || "Unable to save profile changes.");
+        } finally {
+            setSaving(false);
+        }
     };
 
     // EDIT PROFILE
@@ -115,8 +140,14 @@ function Profile({ goToDashboard, onBack, initialEditing }) {
                             />
                         </div>
 
-                        <button type="submit">
-                            Save Changes
+                        {errorMessage && (
+                            <p className="error-message" style={{ color: "#dc2626", fontSize: "13px", textAlign: "center" }}>
+                                {errorMessage}
+                            </p>
+                        )}
+
+                        <button type="submit" disabled={saving}>
+                            {saving ? "Saving..." : "Save Changes"}
                         </button>
                     </form>
 

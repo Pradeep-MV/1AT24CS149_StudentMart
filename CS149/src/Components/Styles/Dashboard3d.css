@@ -7,9 +7,9 @@
     position: relative;
     background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 50%, #e8f0fe 100%);
     border: 1px solid rgba(191, 219, 254, 0.6);
-    border-radius: 22px;
-    padding: 36px 32px;
-    margin-bottom: 35px;
+    border-radius: 20px;
+    padding: 26px 26px;
+    margin-bottom: 24px;
     box-shadow: 
         0 20px 35px -10px rgba(37, 99, 235, 0.10),
         0 6px 12px -3px rgba(15, 23, 42, 0.04),
@@ -28,6 +28,7 @@
 .dash3d-hero-content {
     position: relative;
     z-index: 2;
+    text-align: center;
 }
 
 /* 3D Floating Badge on Top of Banner */
@@ -72,17 +73,19 @@
 }
 
 .dash3d-hero p {
-    margin: 0 0 18px;
+    margin: 0 auto 22px;
     color: #64748b;
     font-size: 15px;
     line-height: 1.6;
-    max-width: 650px;
+    max-width: 680px;
+    text-align: center;
 }
 
 /* Mini 3D Stat Badges Row */
 .dash3d-stats-row {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 12px;
 }
 
@@ -106,9 +109,9 @@
 
 .dash3d-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-    margin-bottom: 40px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
 }
 
 /* Individual 3D Elevated Card */
@@ -116,16 +119,16 @@
     position: relative;
     background: #ffffff;
     border: 1px solid rgba(226, 232, 240, 0.85);
-    border-radius: 20px;
-    padding: 28px;
+    border-radius: 16px;
+    padding: 18px 20px;
     box-shadow: 
-        0 12px 24px -6px rgba(15, 23, 42, 0.06),
+        0 10px 20px -6px rgba(15, 23, 42, 0.06),
         0 4px 6px -2px rgba(15, 23, 42, 0.03),
         inset 0 1px 0 #ffffff;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    min-height: 230px;
+    min-height: 165px;
     box-sizing: border-box;
     transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
     overflow: hidden;
@@ -133,11 +136,11 @@
 
 /* 3D Hover Lift */
 .dash3d-card:hover {
-    transform: translateY(-8px) scale(1.015);
+    transform: translateY(-6px) scale(1.01);
     border-color: #bfdbfe;
     box-shadow: 
-        0 24px 38px -8px rgba(37, 99, 235, 0.14),
-        0 10px 14px -5px rgba(15, 23, 42, 0.05),
+        0 20px 32px -8px rgba(37, 99, 235, 0.14),
+        0 8px 12px -5px rgba(15, 23, 42, 0.05),
         inset 0 2px 0 #ffffff;
 }
 
@@ -145,20 +148,20 @@
 .dash3d-card-top {
     display: flex;
     align-items: flex-start;
-    gap: 18px;
-    margin-bottom: 22px;
+    gap: 14px;
+    margin-bottom: 14px;
 }
 
 /* 3D Floating Isometric Icon Block */
 .dash3d-icon-block {
-    width: 58px;
-    height: 58px;
+    width: 46px;
+    height: 46px;
     flex-shrink: 0;
-    border-radius: 16px;
+    border-radius: 13px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 26px;
+    font-size: 21px;
     transition: transform 0.3s ease;
 }
 
@@ -177,6 +180,11 @@
     box-shadow: 0 10px 20px -3px rgba(16, 185, 129, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.4);
 }
 
+.dash3d-icon-indigo {
+    background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);
+    box-shadow: 0 10px 20px -3px rgba(99, 102, 241, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.4);
+}
+
 .dash3d-icon-purple {
     background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
     box-shadow: 0 10px 20px -3px rgba(139, 92, 246, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.4);
@@ -188,33 +196,37 @@
 }
 
 /* Card Heading and Description */
+.dash3d-card-text {
+    text-align: left;
+}
+
 .dash3d-card-text h3 {
-    margin: 0 0 8px;
+    margin: 0 0 5px;
     color: #0f172a;
-    font-size: 20px;
+    font-size: 17px;
     font-weight: 700;
 }
 
 .dash3d-card-text p {
     margin: 0;
     color: #64748b;
-    font-size: 14px;
-    line-height: 1.6;
+    font-size: 13px;
+    line-height: 1.5;
 }
 
 /* 3D Tactile Push Buttons */
 .dash3d-btn {
     align-self: flex-start;
-    padding: 12px 22px;
-    border-radius: 10px;
-    font-size: 14px;
+    padding: 9px 16px;
+    border-radius: 9px;
+    font-size: 13px;
     font-weight: 700;
     cursor: pointer;
     border: none;
     transition: all 0.15s ease;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
 }
 
 .dash3d-btn-blue {
@@ -282,18 +294,24 @@
 }
 
 /* Responsiveness */
+@media (max-width: 1080px) {
+    .dash3d-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 @media (max-width: 820px) {
     .dash3d-grid {
         grid-template-columns: 1fr;
-        gap: 18px;
+        gap: 16px;
     }
 
     .dash3d-hero {
-        padding: 24px 20px;
+        padding: 22px 18px;
     }
 
     .dash3d-card {
-        padding: 22px;
+        padding: 18px;
         min-height: auto;
     }
 }

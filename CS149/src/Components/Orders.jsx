@@ -392,6 +392,8 @@ function Orders({ onBrowseProducts }) {
                     <p>
                         {statusFilter !== "all" || searchQuery
                             ? "No orders match your selected filters."
+                            : isAdmin
+                            ? "No student orders have been placed yet."
                             : "You haven't placed any orders yet. Check out student essentials now!"}
                     </p>
                     <button
@@ -399,7 +401,7 @@ function Orders({ onBrowseProducts }) {
                         className="orders-browse-btn"
                         onClick={onBrowseProducts}
                     >
-                        Browse Store Catalog
+                        {isAdmin ? "Manage Catalog" : "Browse Store Catalog"}
                     </button>
                 </div>
             ) : (
