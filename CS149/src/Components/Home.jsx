@@ -14,12 +14,12 @@ export function StudentMartLogo({ size = 38 }) {
         >
             <defs>
                 <linearGradient id="smLogoBg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#2563eb" />
-                    <stop offset="100%" stopColor="#4f46e5" />
+                    <stop offset="0%" stopColor="#0d9488" />
+                    <stop offset="100%" stopColor="#047857" />
                 </linearGradient>
                 <linearGradient id="smLogoAccent" x1="12" y1="10" x2="36" y2="38" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stopColor="#ffffff" />
-                    <stop offset="100%" stopColor="#dbeafe" />
+                    <stop offset="100%" stopColor="#fef3c7" />
                 </linearGradient>
             </defs>
             <rect width="48" height="48" rx="13" fill="url(#smLogoBg)" />
@@ -30,11 +30,11 @@ export function StudentMartLogo({ size = 38 }) {
             />
             <path
                 d="M34 17.5V22.5"
-                stroke="#fde68a"
+                stroke="#fbbf24"
                 strokeWidth="2.2"
                 strokeLinecap="round"
             />
-            <circle cx="34" cy="23.5" r="1.7" fill="#fde68a" />
+            <circle cx="34" cy="23.5" r="1.7" fill="#fbbf24" />
             {/* Shopping Bag Base */}
             <path
                 d="M14 23.5H34L32.4 37.5C32.2 38.9 31 40 29.5 40H18.5C17 40 15.8 38.9 15.6 37.5L14 23.5Z"
@@ -43,14 +43,14 @@ export function StudentMartLogo({ size = 38 }) {
             />
             <path
                 d="M19.5 23.5V21.5C19.5 19.3 21.5 17.5 24 17.5C26.5 17.5 28.5 19.3 28.5 21.5V23.5"
-                stroke="#1d4ed8"
+                stroke="#0f766e"
                 strokeWidth="2.4"
                 strokeLinecap="round"
             />
             {/* Smile / Cart Check Accent */}
             <path
                 d="M20 30.5C21.1 32.1 22.5 32.9 24 32.9C25.5 32.9 26.9 32.1 28 30.5"
-                stroke="#2563eb"
+                stroke="#d97706"
                 strokeWidth="2.4"
                 strokeLinecap="round"
             />

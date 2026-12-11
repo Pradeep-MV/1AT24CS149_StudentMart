@@ -3,7 +3,7 @@
 .product-details-page {
     min-height: 100vh;
     padding: 35px 6%;
-    background: #f4f7fb;
+    background: transparent;
     box-sizing: border-box;
     font-family: Arial, sans-serif;
 }
@@ -14,8 +14,8 @@
     padding: 11px 20px;
     margin-bottom: 25px;
     background: #ffffff;
-    color: #2563eb;
-    border: 1px solid #2563eb;
+    color: #0f766e;
+    border: 1px solid #0d9488;
     border-radius: 8px;
     font-size: 15px;
     font-weight: 600;
@@ -24,7 +24,7 @@
 }
 
 .product-back-button:hover {
-    background: #2563eb;
+    background: #0d9488;
     color: #ffffff;
     transform: translateX(-3px);
 }
@@ -79,8 +79,8 @@
     display: inline-block;
     padding: 7px 15px;
     margin-bottom: 12px;
-    background: #dbeafe;
-    color: #1d4ed8;
+    background: #ccfbf1;
+    color: #0f766e;
     border-radius: 20px;
     font-size: 13px;
     font-weight: 600;
@@ -120,7 +120,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #2563eb;
+    color: #0f766e;
     font-size: 19px;
     font-weight: 600;
 }
@@ -129,7 +129,7 @@
 .product-details-page > button:not(.product-back-button) {
     padding: 10px 20px;
     margin-top: 15px;
-    background: #2563eb;
+    background: #0d9488;
     color: #ffffff;
     border: none;
     border-radius: 7px;

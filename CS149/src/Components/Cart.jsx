@@ -122,6 +122,7 @@ function Cart({ onBrowseProducts, onGoToOrders }) {
             }
 
             setCart(data.cart);
+            window.dispatchEvent(new Event("cartUpdated"));
         } catch (error) {
             setMessage({
                 text: error.message || "Unable to update quantity",
@@ -150,6 +151,7 @@ function Cart({ onBrowseProducts, onGoToOrders }) {
             }
 
             setCart(data.cart);
+            window.dispatchEvent(new Event("cartUpdated"));
             setMessage({
                 text: `"${productName || "Item"}" removed from your cart.`,
                 type: "success"
@@ -186,6 +188,7 @@ function Cart({ onBrowseProducts, onGoToOrders }) {
             }
 
             setCart({ ...cart, items: [] });
+            window.dispatchEvent(new Event("cartUpdated"));
             setMessage({
                 text: "Your cart has been cleared.",
                 type: "success"
@@ -257,8 +260,17 @@ function Cart({ onBrowseProducts, onGoToOrders }) {
         }
 
         if (paymentMethod === "CARD") {
-            if (!cardDetails.cardNumber || cardDetails.cardNumber.length < 12) {
-                setMessage({ text: "Please enter a valid card number.", type: "error" });
+            const digitsOnly = cardDetails.cardNumber.replace(/\D/g, "");
+            if (digitsOnly.length < 12 || digitsOnly.length > 19) {
+                setMessage({ text: "Please enter a valid 12–19 digit card number.", type: "error" });
+                return;
+            }
+            if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(cardDetails.cardExpiry.trim())) {
+                setMessage({ text: "Please enter card expiry in MM/YY format.", type: "error" });
+                return;
+            }
+            if (!/^\d{3,4}$/.test(cardDetails.cardCvv.trim())) {
+                setMessage({ text: "Please enter a valid 3 or 4 digit CVV.", type: "error" });
                 return;
             }
         }
@@ -302,6 +314,7 @@ function Cart({ onBrowseProducts, onGoToOrders }) {
             // Success: order stored in MongoDB & cart cleared
             setOrderSuccess(data.order);
             setCart({ ...cart, items: [] });
+            window.dispatchEvent(new Event("cartUpdated"));
         } catch (error) {
             setMessage({
                 text: "Error completing checkout: " + error.message,
@@ -486,6 +499,9 @@ function Cart({ onBrowseProducts, onGoToOrders }) {
                                                 src={product.image}
                                                 alt={product.name}
                                                 className="cart-item-image"
+                                                onError={(e) => {
+                                                    e.currentTarget.style.display = "none";
+                                                }}
                                             />
                                         ) : (
                                             <div className="cart-item-placeholder">
@@ -768,7 +784,7 @@ function Cart({ onBrowseProducts, onGoToOrders }) {
 
                         <div className="cart-summary-row">
                             <span>Payment Method</span>
-                            <span style={{ fontWeight: "600", color: "#2563eb" }}>
+                            <span style={{ fontWeight: "600", color: "#0f766e" }}>
                                 {paymentMethod === "COD" ? "Cash on Delivery" : paymentMethod === "UPI" ? "UPI" : "Card"}
                             </span>
                         </div>

@@ -2,7 +2,7 @@
 .cart-page {
     min-height: 100vh;
     padding: 35px 5%;
-    background: #f4f7fb;
+    background: transparent;
     font-family: Arial, sans-serif;
     box-sizing: border-box;
     text-align: left;
@@ -32,8 +32,8 @@
 }
 
 .cart-badge {
-    background: #dbeafe;
-    color: #1d4ed8;
+    background: #ccfbf1;
+    color: #0f766e;
     padding: 6px 14px;
     border-radius: 20px;
     font-size: 14px;
@@ -96,7 +96,7 @@
 .cart-btn-primary {
     display: inline-block;
     padding: 12px 24px;
-    background: #2563eb;
+    background: #0d9488;
     color: #ffffff;
     border: none;
     border-radius: 8px;
@@ -108,7 +108,7 @@
 }
 
 .cart-btn-primary:hover {
-    background: #1d4ed8;
+    background: #0f766e;
     transform: translateY(-1px);
 }
 
@@ -204,7 +204,7 @@
 .cart-item-category {
     font-size: 11px;
     font-weight: 600;
-    color: #2563eb;
+    color: #0f766e;
     text-transform: uppercase;
     letter-spacing: 0.5px;
     display: block;
@@ -363,8 +363,8 @@
     width: 100%;
     padding: 11px;
     background: transparent;
-    color: #2563eb;
-    border: 1px solid #2563eb;
+    color: #0f766e;
+    border: 1px solid #0d9488;
     border-radius: 8px;
     font-size: 14px;
     font-weight: 600;
@@ -374,7 +374,7 @@
 }
 
 .cart-continue-btn:hover {
-    background: #eff6ff;
+    background: #f0fdfa;
 }
 
 /* Loading */
@@ -384,7 +384,7 @@
     align-items: center;
     justify-content: center;
     font-size: 18px;
-    color: #2563eb;
+    color: #0f766e;
     font-weight: 600;
 }
 
@@ -461,8 +461,8 @@
 .cart-form-group input:focus,
 .cart-form-group textarea:focus {
     outline: none;
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    border-color: #0d9488;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
 }
 
 /* Delivery Map Picker */
@@ -484,7 +484,7 @@
 
 .cart-map-locate-btn {
     padding: 9px 15px;
-    background: #2563eb;
+    background: #0d9488;
     color: #ffffff;
     border: none;
     border-radius: 8px;
@@ -496,7 +496,7 @@
 }
 
 .cart-map-locate-btn:hover:not(:disabled) {
-    background: #1d4ed8;
+    background: #0f766e;
 }
 
 .cart-map-locate-btn:disabled {
@@ -524,13 +524,13 @@
 
 .cart-map-search-input:focus {
     outline: none;
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    border-color: #0d9488;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
 }
 
 .cart-map-search-btn {
     padding: 8px 14px;
-    background: #0f172a;
+    background: #0b2824;
     color: #ffffff;
     border: none;
     border-radius: 8px;
@@ -541,7 +541,7 @@
 }
 
 .cart-map-search-btn:hover:not(:disabled) {
-    background: #1e293b;
+    background: #134e4a;
 }
 
 .cart-map-results {
@@ -571,8 +571,8 @@
 }
 
 .cart-map-results button:hover {
-    background: #eff6ff;
-    color: #1d4ed8;
+    background: #f0fdfa;
+    color: #0f766e;
 }
 
 .cart-map-canvas {
@@ -601,8 +601,8 @@
 .cart-map-coords {
     font-size: 12px;
     font-weight: 600;
-    color: #1d4ed8;
-    background: #dbeafe;
+    color: #0f766e;
+    background: #ccfbf1;
     padding: 3px 9px;
     border-radius: 999px;
 }
@@ -616,8 +616,8 @@
 }
 
 .cart-map-status.info {
-    background: #eff6ff;
-    color: #1d4ed8;
+    background: #f0fdfa;
+    color: #0f766e;
 }
 
 .cart-map-status.success {
@@ -639,12 +639,12 @@
     width: 32px;
     height: 32px;
     border-radius: 50% 50% 50% 0;
-    background: #2563eb;
+    background: #0d9488;
     transform: rotate(-45deg);
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.45);
+    box-shadow: 0 4px 10px rgba(13, 148, 136, 0.45);
     border: 2px solid #ffffff;
 }
 
@@ -672,14 +672,14 @@
 }
 
 .cart-payment-option:hover {
-    border-color: #93c5fd;
-    background: #f0f7ff;
+    border-color: #5eead4;
+    background: #f0fdfa;
 }
 
 .cart-payment-option.selected {
-    border-color: #2563eb;
-    background: #eff6ff;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    border-color: #0d9488;
+    background: #f0fdfa;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
 }
 
 .cart-payment-option-header {
@@ -696,7 +696,7 @@
     width: 16px;
     height: 16px;
     margin: 0;
-    accent-color: #2563eb;
+    accent-color: #0d9488;
     cursor: pointer;
 }
 
@@ -725,9 +725,9 @@
     display: inline-block;
     padding: 8px 14px;
     background: #ffffff;
-    border: 1px dashed #2563eb;
+    border: 1px dashed #0d9488;
     border-radius: 8px;
-    color: #1d4ed8;
+    color: #0f766e;
     font-weight: 700;
     font-size: 14px;
     letter-spacing: 0.3px;
@@ -760,9 +760,9 @@
     display: inline-block;
     margin: 14px 0 18px;
     padding: 6px 14px;
-    background: #eff6ff;
-    border: 1px solid #bfdbfe;
-    color: #1d4ed8;
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    color: #0f766e;
     border-radius: 20px;
     font-size: 14px;
     font-weight: 700;

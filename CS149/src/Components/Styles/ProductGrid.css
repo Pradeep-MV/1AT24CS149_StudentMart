@@ -3,13 +3,13 @@
 .products-page {
     min-height: 100vh;
     padding: 35px 5%;
-    background-color: #f4f7fb;
+    background-color: #f6faf7;
     background-image:
-        radial-gradient(rgba(148, 163, 184, 0.35) 1px, transparent 1px),
-        radial-gradient(circle at 15% 10%, rgba(37, 99, 235, 0.09), transparent 45%),
-        radial-gradient(circle at 85% 85%, rgba(99, 102, 241, 0.08), transparent 45%),
-        linear-gradient(135deg, #eef4ff 0%, #f8fafc 55%, #e8f0fe 100%);
-    background-size: 22px 22px, 100% 100%, 100% 100%, 100% 100%;
+        radial-gradient(rgba(15, 118, 110, 0.14) 1px, transparent 1px),
+        radial-gradient(circle at 15% 10%, rgba(13, 148, 136, 0.09), transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(245, 158, 11, 0.09), transparent 45%),
+        linear-gradient(135deg, #f3faf6 0%, #fafaf7 55%, #fef6ec 100%);
+    background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%;
     background-repeat: repeat, no-repeat, no-repeat, no-repeat;
     font-family: Arial, sans-serif;
     box-sizing: border-box;
@@ -67,8 +67,8 @@
 
 .product-controls input:focus,
 .product-controls select:focus {
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    border-color: #0d9488;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
 }
 
 .product-controls input::placeholder {
@@ -134,8 +134,8 @@
     display: inline-block;
     padding: 6px 13px;
     margin-bottom: 12px;
-    background: #dbeafe;
-    color: #1d4ed8;
+    background: #ccfbf1;
+    color: #0f766e;
     border-radius: 20px;
     font-size: 12px;
     font-weight: 600;
@@ -184,7 +184,7 @@
 /* View Details Button */
 .product-card-footer button {
     padding: 10px 15px;
-    background: #2563eb;
+    background: #0d9488;
     color: #ffffff;
     border: none;
     border-radius: 7px;
@@ -195,14 +195,14 @@
 }
 
 .product-card-footer button:hover {
-    background: #1d4ed8;
+    background: #0f766e;
     transform: translateY(-2px);
 }
 
 /* Loading Message */
 .products-status {
     padding: 60px 20px;
-    color: #2563eb;
+    color: #0f766e;
     text-align: center;
     font-size: 18px;
     font-weight: 600;
@@ -321,6 +321,10 @@
     color: #16a34a;
 }
 
+.stock-low {
+    color: #d97706;
+}
+
 .stock-out {
     color: #ef4444;
 }
@@ -350,7 +354,7 @@
 
 .btn-add-cart {
     padding: 8px 14px;
-    background: #2563eb;
+    background: #0d9488;
     color: #ffffff;
     border: none;
     border-radius: 6px;
@@ -361,7 +365,7 @@
 }
 
 .btn-add-cart:hover:not(:disabled) {
-    background: #1d4ed8;
+    background: #0f766e;
 }
 
 .btn-add-cart:disabled {

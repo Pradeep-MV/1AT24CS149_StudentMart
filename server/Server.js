@@ -29,6 +29,13 @@ app.use("/api/cart", cartRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/orders", orderRoutes);
 
+// JSON 404 fallback for unknown API routes
+app.use("/api", (req, res) => {
+    res.status(404).json({
+        message: "API endpoint not found"
+    });
+});
+
 // MongoDB connection
 mongoose
     .connect(process.env.MONGO_URI)

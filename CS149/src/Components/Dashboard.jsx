@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Profile from "./Profile";
 import ProductGrid from "./Productgrid";
 import ProductDetails from "./Productdetails";
@@ -6,15 +6,102 @@ import ProductForm from "./Productform";
 import Cart from "./Cart";
 import Orders from "./Orders";
 import UserManagement from "./UserManagement";
-import "./Styles/Dashboard3d.css";;
+import "./Styles/Dashboard3d.css";
+
+const API_BASE = "http://localhost:5002/api";
 
 function Dashboard({ onLogout }) {
     const [page, setPage] = useState("dashboard");
     const [selectedProductId, setSelectedProductId] = useState(null);
     const [editingProduct, setEditingProduct] = useState(null);
+    const [statsRefreshKey, setStatsRefreshKey] = useState(0);
+    const [stats, setStats] = useState({
+        products: null,
+        lowStock: 0,
+        orders: null,
+        pendingOrders: 0,
+        users: null,
+        cartItems: 0
+    });
 
     const user = JSON.parse(localStorage.getItem("user") || "null");
+    const userId = user?.id || user?._id;
     const isAdmin = user?.role === "admin";
+
+    useEffect(() => {
+        let isMounted = true;
+
+        const loadStats = async () => {
+            try {
+                const requests = [
+                    fetch(`${API_BASE}/products`).then((r) => (r.ok ? r.json() : [])),
+                    userId
+                        ? fetch(`${API_BASE}/orders`, { headers: { "x-user-id": userId } }).then((r) =>
+                              r.ok ? r.json() : { orders: [] }
+                          )
+                        : Promise.resolve({ orders: [] })
+                ];
+
+                if (isAdmin) {
+                    requests.push(fetch(`${API_BASE}/users`).then((r) => (r.ok ? r.json() : [])));
+                } else if (userId) {
+                    requests.push(
+                        fetch(`${API_BASE}/cart`, { headers: { "x-user-id": userId } }).then((r) =>
+                            r.ok ? r.json() : { items: [] }
+                        )
+                    );
+                }
+
+                const [productsData, ordersData, thirdData] = await Promise.all(requests);
+                if (!isMounted) return;
+
+                const productList = Array.isArray(productsData) ? productsData : [];
+                const orderList = Array.isArray(ordersData?.orders) ? ordersData.orders : [];
+
+                const lowStock = productList.filter((p) => Number(p.stock) <= 5).length;
+                const pendingOrders = orderList.filter(
+                    (o) => o.orderStatus === "Placed" || o.orderStatus === "Processing"
+                ).length;
+
+                if (isAdmin) {
+                    const userList = Array.isArray(thirdData) ? thirdData : [];
+                    setStats({
+                        products: productList.length,
+                        lowStock,
+                        orders: orderList.length,
+                        pendingOrders,
+                        users: userList.length,
+                        cartItems: 0
+                    });
+                } else {
+                    const cartList = Array.isArray(thirdData?.items) ? thirdData.items : [];
+                    const cartItems = cartList.reduce((sum, it) => sum + Number(it.quantity || 0), 0);
+                    setStats({
+                        products: productList.length,
+                        lowStock,
+                        orders: orderList.length,
+                        pendingOrders,
+                        users: null,
+                        cartItems
+                    });
+                }
+            } catch {
+                // Keep existing stats if backend is temporarily unreachable
+            }
+        };
+
+        loadStats();
+
+        return () => {
+            isMounted = false;
+        };
+    }, [isAdmin, userId, page, statsRefreshKey]);
+
+    useEffect(() => {
+        const handleCartUpdated = () => setStatsRefreshKey((k) => k + 1);
+        window.addEventListener("cartUpdated", handleCartUpdated);
+        return () => window.removeEventListener("cartUpdated", handleCartUpdated);
+    }, []);
 
     const openProductDetails = (productId) => {
         setSelectedProductId(productId);
@@ -133,16 +220,33 @@ function Dashboard({ onLogout }) {
                                 <div className="dash3d-stats-row">
                                     {isAdmin ? (
                                         <>
-                                            <span className="dash3d-stat-pill">🏷️ Catalog Control Active</span>
-                                            <span className="dash3d-stat-pill">📦 Order Management Ready</span>
-                                            <span className="dash3d-stat-pill">👥 User Admin Enabled</span>
-                                            <span className="dash3d-stat-pill">🔒 Role: Admin</span>
+                                            <span className="dash3d-stat-pill">
+                                                🏷️ {stats.products ?? "—"} Products
+                                            </span>
+                                            <span className="dash3d-stat-pill">
+                                                {stats.lowStock > 0
+                                                    ? `⚠️ ${stats.lowStock} Low/Out of Stock`
+                                                    : "✅ Stock Healthy"}
+                                            </span>
+                                            <span className="dash3d-stat-pill">
+                                                📦 {stats.orders ?? "—"} Orders ({stats.pendingOrders} Active)
+                                            </span>
+                                            <span className="dash3d-stat-pill">
+                                                👥 {stats.users ?? "—"} Users
+                                            </span>
                                         </>
                                     ) : (
                                         <>
+                                            <span className="dash3d-stat-pill">
+                                                🛍️ {stats.products ?? "—"} Products Available
+                                            </span>
+                                            <span className="dash3d-stat-pill">
+                                                🛒 {stats.cartItems} in Cart
+                                            </span>
+                                            <span className="dash3d-stat-pill">
+                                                📦 {stats.orders ?? "—"} My Orders
+                                            </span>
                                             <span className="dash3d-stat-pill">🚚 Campus Delivery: Free</span>
-                                            <span className="dash3d-stat-pill">📦 Order Tracking Enabled</span>
-                                            <span className="dash3d-stat-pill">⚡ Verified Student Store</span>
                                         </>
                                     )}
                                 </div>
@@ -154,7 +258,7 @@ function Dashboard({ onLogout }) {
                             <section className="dash3d-grid">
                                 <article className="dash3d-card">
                                     <div className="dash3d-card-top">
-                                        <div className="dash3d-icon-block dash3d-icon-blue">
+                                        <div className="dash3d-icon-block dash3d-icon-teal">
                                             📦
                                         </div>
                                         <div className="dash3d-card-text">
@@ -164,7 +268,7 @@ function Dashboard({ onLogout }) {
                                     </div>
                                     <button
                                         type="button"
-                                        className="dash3d-btn dash3d-btn-blue"
+                                        className="dash3d-btn dash3d-btn-teal"
                                         onClick={goToProducts}
                                     >
                                         Manage Catalog →
@@ -192,7 +296,7 @@ function Dashboard({ onLogout }) {
 
                                 <article className="dash3d-card">
                                     <div className="dash3d-card-top">
-                                        <div className="dash3d-icon-block dash3d-icon-indigo">
+                                        <div className="dash3d-icon-block dash3d-icon-coral">
                                             📋
                                         </div>
                                         <div className="dash3d-card-text">
@@ -202,7 +306,7 @@ function Dashboard({ onLogout }) {
                                     </div>
                                     <button
                                         type="button"
-                                        className="dash3d-btn dash3d-btn-blue"
+                                        className="dash3d-btn dash3d-btn-coral"
                                         onClick={() => setPage("orders")}
                                     >
                                         View All Orders →
@@ -251,7 +355,7 @@ function Dashboard({ onLogout }) {
                             <section className="dash3d-grid">
                                 <article className="dash3d-card">
                                     <div className="dash3d-card-top">
-                                        <div className="dash3d-icon-block dash3d-icon-blue">
+                                        <div className="dash3d-icon-block dash3d-icon-teal">
                                             🛍️
                                         </div>
                                         <div className="dash3d-card-text">
@@ -261,7 +365,7 @@ function Dashboard({ onLogout }) {
                                     </div>
                                     <button
                                         type="button"
-                                        className="dash3d-btn dash3d-btn-blue"
+                                        className="dash3d-btn dash3d-btn-teal"
                                         onClick={goToProducts}
                                     >
                                         Browse Catalog →
@@ -289,7 +393,7 @@ function Dashboard({ onLogout }) {
 
                                 <article className="dash3d-card">
                                     <div className="dash3d-card-top">
-                                        <div className="dash3d-icon-block dash3d-icon-indigo">
+                                        <div className="dash3d-icon-block dash3d-icon-coral">
                                             📦
                                         </div>
                                         <div className="dash3d-card-text">
@@ -299,7 +403,7 @@ function Dashboard({ onLogout }) {
                                     </div>
                                     <button
                                         type="button"
-                                        className="dash3d-btn dash3d-btn-blue"
+                                        className="dash3d-btn dash3d-btn-coral"
                                         onClick={() => setPage("orders")}
                                     >
                                         Track Orders →
@@ -422,6 +526,9 @@ function Dashboard({ onLogout }) {
                                 onClick={() => setPage("cart")}
                             >
                                 <span>🛒</span> My Cart
+                                {stats.cartItems > 0 && (
+                                    <span className="sm-nav-badge">{stats.cartItems}</span>
+                                )}
                             </button>
 
                             <button

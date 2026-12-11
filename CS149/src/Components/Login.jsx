@@ -68,7 +68,7 @@ function Login({ onLogin, onRegisterClick }) {
                     style={{
                         flex: 1,
                         padding: "10px",
-                        background: loginRole === "student" ? "#2563eb" : "#f1f5f9",
+                        background: loginRole === "student" ? "#0d9488" : "#f1f5f9",
                         color: loginRole === "student" ? "#ffffff" : "#475569",
                         border: "none",
                         borderRadius: "6px",
@@ -143,7 +143,7 @@ function Login({ onLogin, onRegisterClick }) {
                     type="submit"
                     disabled={loading}
                     style={{
-                        backgroundColor: loginRole === "admin" ? "#0f172a" : "#2563eb"
+                        backgroundColor: loginRole === "admin" ? "#0b2824" : "#0d9488"
                     }}
                 >
                     {loading ? "Verifying..." : loginRole === "admin" ? "Login as Admin" : "Login"}

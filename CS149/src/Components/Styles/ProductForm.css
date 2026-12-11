@@ -6,7 +6,7 @@
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    background: #f4f7fb;
+    background: transparent;
     font-family: Arial, sans-serif;
     box-sizing: border-box;
 }
@@ -73,8 +73,8 @@
 /* Input Focus */
 .product-form-card input:focus,
 .product-form-card textarea:focus {
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    border-color: #0d9488;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
 }
 
 /* Placeholder */
@@ -126,17 +126,17 @@
 
 /* Add Product Button */
 .product-form-actions button[type="submit"] {
-    background: #2563eb;
+    background: linear-gradient(135deg, #0d9488 0%, #059669 100%);
     color: #ffffff;
 }
 
 .product-form-actions button[type="submit"]:hover:not(:disabled) {
-    background: #1d4ed8;
+    background: linear-gradient(135deg, #0f766e 0%, #047857 100%);
     transform: translateY(-2px);
 }
 
 .product-form-actions button[type="submit"]:disabled {
-    background: #93c5fd;
+    background: #5eead4;
     cursor: not-allowed;
 }
 

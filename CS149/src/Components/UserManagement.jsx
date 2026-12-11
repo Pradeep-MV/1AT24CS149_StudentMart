@@ -193,7 +193,7 @@ function UserManagement() {
                                         <tr key={u._id}>
                                             <td>
                                                 <strong>{u.name || "N/A"}</strong>
-                                                {isSelf && <span style={{ marginLeft: "6px", color: "#2563eb", fontSize: "11px" }}>(You)</span>}
+                                                {isSelf && <span style={{ marginLeft: "6px", color: "#0f766e", fontSize: "11px" }}>(You)</span>}
                                             </td>
                                             <td><code>{u.usn || "N/A"}</code></td>
                                             <td>{u.email}</td>

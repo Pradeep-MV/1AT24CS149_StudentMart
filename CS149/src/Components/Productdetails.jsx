@@ -73,6 +73,7 @@ function ProductDetails({ productId, onBack, onGoToCart }) {
             }
 
             setCartSuccess(true);
+            window.dispatchEvent(new Event("cartUpdated"));
             setTimeout(() => setCartSuccess(false), 3000);
         } catch (error) {
             alert(error.message || "Error adding product to cart");
@@ -132,6 +133,10 @@ function ProductDetails({ productId, onBack, onGoToCart }) {
                             <span style={{ color: "#ef4444", fontWeight: "bold" }}>
                                 Out of Stock
                             </span>
+                        ) : product.stock <= 5 ? (
+                            <span style={{ color: "#d97706", fontWeight: "bold" }}>
+                                Low Stock (Only {product.stock} left)
+                            </span>
                         ) : (
                             <span style={{ color: "#16a34a", fontWeight: "bold" }}>
                                 In Stock ({product.stock} available)
@@ -177,7 +182,7 @@ function ProductDetails({ productId, onBack, onGoToCart }) {
                                 disabled={isOutOfStock || adding}
                                 style={{
                                     padding: "12px 24px",
-                                    backgroundColor: isOutOfStock ? "#cbd5e1" : cartSuccess ? "#16a34a" : "#2563eb",
+                                    backgroundColor: isOutOfStock ? "#cbd5e1" : cartSuccess ? "#16a34a" : "#0d9488",
                                     color: "#ffffff",
                                     border: "none",
                                     borderRadius: "8px",
@@ -203,8 +208,8 @@ function ProductDetails({ productId, onBack, onGoToCart }) {
                                     style={{
                                         padding: "12px 20px",
                                         background: "transparent",
-                                        color: "#2563eb",
-                                        border: "1px solid #2563eb",
+                                        color: "#0f766e",
+                                        border: "1px solid #0d9488",
                                         borderRadius: "8px",
                                         fontSize: "14px",
                                         fontWeight: "600",

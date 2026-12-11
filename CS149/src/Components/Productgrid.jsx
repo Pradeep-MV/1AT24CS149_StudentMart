@@ -99,6 +99,7 @@ function ProductGrid({ onViewDetails, onAddNewProduct, onEditProduct }) {
             }
 
             setCartSuccessId(product._id);
+            window.dispatchEvent(new Event("cartUpdated"));
             setTimeout(() => {
                 setCartSuccessId((prev) => (prev === product._id ? null : prev));
             }, 2000);
@@ -231,6 +232,9 @@ function ProductGrid({ onViewDetails, onAddNewProduct, onEditProduct }) {
                                         className="product-image"
                                         src={product.image}
                                         alt={product.name}
+                                        onError={(e) => {
+                                            e.currentTarget.style.display = "none";
+                                        }}
                                     />
                                 ) : (
                                     <div className="product-image-placeholder">
@@ -252,6 +256,8 @@ function ProductGrid({ onViewDetails, onAddNewProduct, onEditProduct }) {
                                     <div className="product-stock-tag">
                                         {isOutOfStock ? (
                                             <span className="stock-out">Out of Stock</span>
+                                        ) : product.stock <= 5 ? (
+                                            <span className="stock-low">Low Stock ({product.stock} left)</span>
                                         ) : (
                                             <span className="stock-in">In Stock ({product.stock})</span>
                                         )}

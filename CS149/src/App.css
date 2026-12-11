@@ -44,7 +44,9 @@ body {
 
 .app-title {
     margin: 0 0 30px;
-    color: #2563eb;
+    background: linear-gradient(135deg, #0f766e 0%, #d97706 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
     font-size: 34px;
     font-weight: 800;
     text-align: center;
@@ -54,17 +56,19 @@ body {
 
 .auth-card {
     width: 100%;
-    max-width: 380px;
+    max-width: 390px;
     padding: 30px;
     background: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.10);
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #0d9488;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(11, 40, 36, 0.10);
 }
 
 .auth-card h2 {
     text-align: center;
     margin-bottom: 25px;
-    color: #1e293b;
+    color: #0b2824;
     font-size: 26px;
 }
 
@@ -89,15 +93,15 @@ body {
     width: 100%;
     padding: 11px 12px;
     border: 1px solid #cbd5e1;
-    border-radius: 6px;
+    border-radius: 8px;
     background: #ffffff;
     font-size: 14px;
     outline: none;
 }
 
 .auth-card input:focus {
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    border-color: #0d9488;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
 }
 
 .auth-card form button {
@@ -105,8 +109,8 @@ body {
     padding: 12px;
     margin-top: 5px;
     border: none;
-    border-radius: 6px;
-    background: #2860ed;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #0d9488 0%, #059669 100%);
     color: #ffffff;
     font-size: 15px;
     font-weight: 600;
@@ -114,7 +118,7 @@ body {
 }
 
 .auth-card button:hover {
-    background: #1d4ed8;
+    background: linear-gradient(135deg, #0f766e 0%, #047857 100%);
 }
 
 .auth-card button:disabled {
@@ -134,7 +138,7 @@ body {
     margin: 0;
     padding: 0;
     background: transparent;
-    color: #2563eb;
+    color: #0f766e;
     font-weight: 600;
 }
 
@@ -158,15 +162,17 @@ body {
     margin: 30px auto;
     padding: 30px;
     background: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.10);
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #d97706;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(11, 40, 36, 0.10);
 }
 
 #root .register-card h2 {
     text-align: center;
     margin: 0 0 25px;
     font-size: 24px;
-    color: #1e293b;
+    color: #0b2824;
 }
 
 #root .register-card form {
@@ -192,23 +198,23 @@ body {
     box-sizing: border-box;
     padding: 12px;
     border: 1px solid #cbd5e1;
-    border-radius: 7px;
+    border-radius: 8px;
     background: #ffffff;
     font-size: 14px;
 }
 
 #root .register-card input:focus {
     outline: none;
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    border-color: #0d9488;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
 }
 
 #root .register-card form button {
     width: 100%;
     padding: 12px;
     border: none;
-    border-radius: 7px;
-    background: #2563eb;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #0d9488 0%, #059669 100%);
     color: white;
     font-size: 15px;
     font-weight: bold;
@@ -216,7 +222,7 @@ body {
 }
 
 #root .register-card form button:hover {
-    background: #1d4ed8;
+    background: linear-gradient(135deg, #0f766e 0%, #047857 100%);
 }
 
 #root .register-card .register-message {
@@ -236,14 +242,14 @@ body {
     padding: 0;
     border: none;
     background: transparent;
-    color: #2563eb;
+    color: #0f766e;
     font-size: inherit;
     font-weight: 700;
     cursor: pointer;
 }
 
 .auth-switch button:hover {
-    color: #1d4ed8;
+    color: #115e59;
     text-decoration: underline;
 }
 
@@ -253,36 +259,39 @@ body {
 
 .sm-app {
     min-height: 100vh;
-    background: #f4f7fb;
+    background: #f6faf7;
     font-family: "Segoe UI", Arial, sans-serif;
 }
 
 /* Centered Header */
 
 .sm-header {
-    height: 76px;
+    height: 72px;
     width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #ffffff;
-    border-bottom: 1px solid #e2e8f0;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid #ccfbf1;
+    box-shadow: 0 4px 16px rgba(11, 40, 36, 0.05);
 }
 
 .sm-header h1 {
     margin: 0;
-    color: #2563eb;
-    font-size: 34px;
+    background: linear-gradient(135deg, #0b2824 0%, #0d9488 55%, #d97706 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 32px;
     font-weight: 800;
-    letter-spacing: -1px;
+    letter-spacing: -0.8px;
 }
 
 /* Main Layout */
 
 .sm-layout {
     display: flex;
-    min-height: calc(100vh - 76px);
+    min-height: calc(100vh - 72px);
 }
 
 /* Left Sidebar */
@@ -292,16 +301,18 @@ body {
     flex-shrink: 0;
     display: flex;
     flex-direction: column;
-    padding: 28px 16px;
-    background: #172554;
+    padding: 26px 16px;
+    background: linear-gradient(180deg, #0b2824 0%, #113933 60%, #0d2b26 100%);
+    border-right: 1px solid rgba(94, 234, 212, 0.14);
     box-sizing: border-box;
 }
 
 .sm-sidebar-heading {
-    margin: 0 0 22px 12px;
-    color: #94a3b8;
-    font-size: 12px;
-    letter-spacing: 1.5px;
+    margin: 0 0 20px 12px;
+    color: #fcd34d;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
 }
 
 /* Sidebar Navigation Buttons */
@@ -311,17 +322,18 @@ body {
     display: flex;
     align-items: center;
     gap: 13px;
-    padding: 14px 16px;
+    padding: 13px 15px;
     margin-bottom: 8px;
     background: transparent;
-    color: #dbeafe;
+    color: #d1fae5;
     border: none;
-    border-radius: 8px;
+    border-left: 3px solid transparent;
+    border-radius: 10px;
     text-align: left;
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
-    transition: 0.3s ease;
+    transition: all 0.22s ease;
 }
 
 .sm-nav-item span {
@@ -331,14 +343,30 @@ body {
 }
 
 .sm-nav-item:hover {
-    background: #263f79;
+    background: rgba(13, 148, 136, 0.22);
     color: #ffffff;
+    transform: translateX(3px);
 }
 
 .sm-nav-item.active {
-    background: #2563eb;
+    background: linear-gradient(135deg, #0d9488 0%, #059669 100%);
     color: #ffffff;
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    border-left-color: #fbbf24;
+    box-shadow: 0 6px 16px rgba(13, 148, 136, 0.35);
+}
+
+.sm-nav-badge {
+    margin-left: auto;
+    width: auto !important;
+    min-width: 22px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #f59e0b;
+    color: #0b2824;
+    font-size: 12px !important;
+    font-weight: 800;
+    line-height: 1.3;
+    text-align: center;
 }
 
 /* Sidebar Logout */
@@ -350,12 +378,13 @@ body {
 
 .sm-nav-item.sm-logout {
     color: #fecaca;
-    background: rgba(220, 38, 38, 0.12);
+    background: rgba(225, 29, 72, 0.14);
 }
 
 .sm-nav-item.sm-logout:hover {
-    background: #dc2626;
+    background: #e11d48;
     color: #ffffff;
+    transform: none;
 }
 
 /* Main Content */
@@ -363,8 +392,16 @@ body {
 .sm-main-content {
     flex: 1;
     min-width: 0;
-    padding: 30px;
+    padding: 28px;
     box-sizing: border-box;
+    background-color: #f6faf7;
+    background-image:
+        radial-gradient(rgba(15, 118, 110, 0.12) 1px, transparent 1px),
+        radial-gradient(circle at 12% 10%, rgba(13, 148, 136, 0.08), transparent 42%),
+        radial-gradient(circle at 88% 88%, rgba(245, 158, 11, 0.08), transparent 44%),
+        linear-gradient(135deg, #f3faf6 0%, #fafaf7 55%, #fef6ec 100%);
+    background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%;
+    background-repeat: repeat, no-repeat, no-repeat, no-repeat;
 }
 
 /* =========================================
@@ -498,7 +535,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    background: #f4f7fc;
+    background: transparent;
     box-sizing: border-box;
 }
 
@@ -508,15 +545,16 @@ body {
     padding: 24px 26px;
     background: #ffffff;
     border: 1px solid #e2e8f0;
+    border-top: 4px solid #0d9488;
     border-radius: 14px;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 10px 26px rgba(11, 40, 36, 0.08);
     box-sizing: border-box;
     text-align: left;
 }
 
 .profile-card h1 {
     margin: 0 0 18px;
-    color: #172554;
+    color: #0b2824;
     text-align: center;
     font-size: 24px;
     font-weight: 800;
@@ -577,7 +615,7 @@ body {
     width: 100%;
     margin-top: 10px;
     padding: 10px 14px;
-    background: #2563eb;
+    background: linear-gradient(135deg, #0d9488 0%, #059669 100%);
     color: #ffffff;
     border: none;
     border-radius: 8px;
@@ -588,7 +626,7 @@ body {
 }
 
 .profile-card button:hover {
-    background: #1d4ed8;
+    background: linear-gradient(135deg, #0f766e 0%, #047857 100%);
     transform: translateY(-1px);
 }
 
@@ -633,8 +671,8 @@ body {
 
 .profile-card form input:focus {
     outline: none;
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    border-color: #0d9488;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
 }
 
 .profile-card .success-message {

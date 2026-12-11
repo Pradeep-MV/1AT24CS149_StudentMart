@@ -200,8 +200,8 @@ function Orders({ onBrowseProducts }) {
   .sheet { max-width: 760px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 32px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); }
   .header { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; border-bottom: 2px solid #e2e8f0; padding-bottom: 18px; margin-bottom: 22px; }
   .brand { display: flex; align-items: center; gap: 12px; }
-  .brand-mark { width: 42px; height: 42px; border-radius: 10px; background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff; font-weight: 800; font-size: 18px; display: flex; align-items: center; justify-content: center; }
-  .brand h1 { margin: 0 0 3px; font-size: 22px; color: #172554; }
+  .brand-mark { width: 42px; height: 42px; border-radius: 10px; background: linear-gradient(135deg, #0d9488, #059669); color: #fff; font-weight: 800; font-size: 18px; display: flex; align-items: center; justify-content: center; }
+  .brand h1 { margin: 0 0 3px; font-size: 22px; color: #0b2824; }
   .brand p { margin: 0; font-size: 12px; color: #64748b; }
   .meta { text-align: right; font-size: 13px; color: #475569; }
   .meta p { margin: 3px 0; }
@@ -331,7 +331,7 @@ function Orders({ onBrowseProducts }) {
     if (loading) {
         return (
             <div className="orders-page">
-                <div style={{ textAlign: "center", padding: "60px 0", color: "#2563eb", fontWeight: "600" }}>
+                <div style={{ textAlign: "center", padding: "60px 0", color: "#0f766e", fontWeight: "600" }}>
                     Loading your orders...
                 </div>
             </div>
@@ -461,7 +461,7 @@ function Orders({ onBrowseProducts }) {
                                                         href={`https://www.openstreetmap.org/?mlat=${order.shippingAddress.latitude}&mlon=${order.shippingAddress.longitude}#map=17/${order.shippingAddress.latitude}/${order.shippingAddress.longitude}`}
                                                         target="_blank"
                                                         rel="noreferrer"
-                                                        style={{ color: "#2563eb", fontWeight: "600", fontSize: "12px" }}
+                                                        style={{ color: "#0f766e", fontWeight: "600", fontSize: "12px" }}
                                                     >
                                                         🗺️ View Pinned Location ({order.shippingAddress.latitude.toFixed(4)}, {order.shippingAddress.longitude.toFixed(4)})
                                                     </a>
